@@ -1,0 +1,52 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro growth(dsetin=, dsetout=,vars=, code=, month_id=,);
+5
+6          %let mer1=;
+7          %let mer2=;
+8          %let xn=1;
+9
+10         %do %until ( %scan(&vars,&xn)= );
+11             %let token = XXXXXXXX);
+12         	%let mer1=&mer1 ,((a.&token-b.&token)/(abs(b.&token )+1))  as g_&token;
+13         	%let xn=%EVAL(&xn + 1);
+14         %end;
+15
+16         	proc sql;
+17         	create table &dsetout as select a.* &mer1 from &dsetin as a left join
+18         	&dsetin as b on a.&code =b.&code and a.&month_id -12=b.&month_id; quit;
+19
+20
+21         %mend growth;
+22
+23         data panel;
+24           input stkcd month_id sales;
+25           datalines;
+32         ;
+33         run;
+
+NOTE: The data set WORK.PANEL has 6 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+34
+35         %growth(dsetin=panel, dsetout=panel_g, vars=sales, code=stkcd, month_id=month_id);
+NOTE: Table WORK.PANEL_G created, with 6 rows and 4 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+36
+37         proc print data=panel_g; run;
+
+NOTE: There were 6 observations read from the data set WORK.PANEL_G.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,94 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro ttm(dsetin=, dsetout=, vars=, code=, year=, month=,);
+5
+6          %if &dsetout = %then %let dsetout = &dsetin;
+7
+8          %let mer=;
+9          %let varm=;
+10         %let xn=1;
+11
+12         %do %until ( %scan(&vars,&xn)= );
+13             %let token = XXXXXXXX);
+14         	%let mer=&mer , a.&token +b.&token -c.&token as ttm_&token;
+15         	%let varm=&varm ttm_&token;
+16         	%let xn=%EVAL(&xn + 1);
+17         %end;
+18
+19         %let xn=%eval(&xn-1);
+20
+21         	proc delete data=temp; run;
+22
+23         	proc sql;
+24         	create table temp as select a.* &mer from &dsetin as a
+25         	left join &dsetin as b on a.&year - 1=b.&year and b.&month =12 and a.&code =b.&code
+26         	left join &dsetin as c on a.&year - 1=c.&year and a.&month =c.&month and a.&code =c.&code ; quit;
+27
+28         	data &dsetout;
+29             set temp;
+30           		array trimvars{&xn} &vars;
+31         		array trimvarm{&xn} &varm;
+32           			do xi = 1 to dim(trimvars);
+33         				if &month=12 then trimvarm{xi}=trimvars{xi};
+34         			end;
+35         	drop xi;
+36         	run;
+37
+38         %mend ttm;
+39
+40         data temp;
+41           x=1;
+42         run;
+
+NOTE: The data set WORK.TEMP has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+43
+44         data fin;
+45           input stkcd year month revenue profit;
+46           datalines;
+57         ;
+58         run;
+
+NOTE: The data set WORK.FIN has 10 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59
+60         %ttm(dsetin=fin, dsetout=fin_ttm, vars=revenue profit, code=stkcd, year=year, month=month);
+NOTE: Deleting WORK.TEMP (memtype=DATA).
+NOTE: PROCEDURE DELETE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.TEMP created, with 10 rows and 7 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+
+NOTE: There were 10 observations read from the data set WORK.TEMP.
+NOTE: The data set WORK.FIN_TTM has 10 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61
+62         proc print data=fin_ttm; run;
+
+NOTE: There were 10 observations read from the data set WORK.FIN_TTM.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-30T08:58:55.452908Z",
+  "_captured_run_id": "r_0d6497ff798141c88d47f82a77a453b5",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.PRICES has 3 observations and 3 variables.",
+    "NOTE: There were 3 observations read from the data set WORK.PRICES."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
