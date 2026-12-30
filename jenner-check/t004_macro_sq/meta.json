@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_macro_sq",
+  "source_file": "macro.sas",
+  "source_blob_sha": "9687ab8dea27a2b21ed690edc856ec5eed8c2d3b",
+  "source_commit": "e0fca6f696262ffcc5ba2d32d824ee62b7743a75",
+  "notes": "Macro definition copied from macro.sas; small caller with inline datalines added"
+}

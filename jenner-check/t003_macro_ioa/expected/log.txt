@@ -1,0 +1,73 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          %macro ioa(dsetin=, dsetout=, vars=, code=, year=, month=,);
+5
+6          %if &dsetout = %then %let dsetout = &dsetin;
+7
+8          %let mer=;
+9          %let xn=1;
+10
+11         %do %until ( %scan(&vars,&xn)= );
+12             %let token = XXXXXXXX);
+13         	%let mer=&mer , a.&token -b.&token as yd_&token , b.&token as lag_&token;
+14         	%let xn=%EVAL(&xn + 1);
+15         %end;
+16
+17
+18         	proc delete data=&dsetout; run;
+19
+20         	proc sql;
+21         	create table &dsetout as select a.* &mer from &dsetin as a
+22         	left join &dsetin as b on a.&year - 1=b.&year and a.&month =b.&month and a.&code =b.&code; quit;
+23
+24
+25         %mend ioa;
+26
+27         data assets_ioa;
+28           x=1;
+29         run;
+
+NOTE: The data set WORK.ASSETS_IOA has 1 observations and 1 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+30
+31         data assets;
+32           input stkcd year month total_assets;
+33           datalines;
+40         ;
+41         run;
+
+NOTE: The data set WORK.ASSETS has 6 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+42
+43         %ioa(dsetin=assets, dsetout=assets_ioa, vars=total_assets, code=stkcd, year=year, month=month);
+NOTE: Deleting WORK.ASSETS_IOA (memtype=DATA).
+NOTE: PROCEDURE DELETE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: Table WORK.ASSETS_IOA created, with 6 rows and 6 columns.
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+44
+45         proc print data=assets_ioa; run;
+
+NOTE: There were 6 observations read from the data set WORK.ASSETS_IOA.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

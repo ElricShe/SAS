@@ -1,0 +1,12 @@
+                                                   The Jenner System            08:58 Wednesday, December 30, 2026     1
+
+                                                         total_         yd_            lag_
+                        Obs    stkcd    year    month    assets    total_assets    total_assets
+
+                         1       1      2020      12      1150          150            1000
+                         2       1      2021      12      1300          150            1150
+                         3       2      2020      12       480          -20             500
+                         4       2      2021      12       600          120             480
+                         5       1      2019      12      1000            .               .
+                         6       2      2019      12       500            .               .
+

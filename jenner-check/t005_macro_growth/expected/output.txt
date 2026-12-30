@@ -1,0 +1,12 @@
+                                                   The Jenner System            08:58 Wednesday, December 30, 2026     1
+
+                                                      month_
+                                      Obs    stkcd      id      sales     g_sales
+
+                                       1       1        13       120      0.19802
+                                       2       1        25       150      0.24793
+                                       3       2        13        45     -0.09804
+                                       4       2        25        60      0.32609
+                                       5       1         1       100       .
+                                       6       2         1        50       .
+

@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-30T08:58:57.608249Z",
+  "_captured_run_id": "r_3b69fc0c9a404a1eadcd05352db103e6",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set WORK.ASSETS_IOA has 1 observations and 1 variables.",
+    "NOTE: The data set WORK.ASSETS has 6 observations and 4 variables.",
+    "NOTE: There were 6 observations read from the data set WORK.ASSETS_IOA."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

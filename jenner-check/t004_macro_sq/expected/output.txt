@@ -1,0 +1,14 @@
+                                                   The Jenner System            08:58 Wednesday, December 30, 2026     1
+
+                                                                                 sq_
+                                 Obs    stkcd    year    month    earnings    earnings
+
+                                  1       1      2020       6        25          15
+                                  2       1      2020       9        41          16
+                                  3       1      2020      12        60          19
+                                  4       2      2020       6        12           7
+                                  5       2      2020       9        20           8
+                                  6       2      2020      12        33          13
+                                  7       1      2020       3        10          10
+                                  8       2      2020       3         5           5
+
